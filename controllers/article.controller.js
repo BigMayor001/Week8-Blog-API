@@ -7,7 +7,7 @@ const postArticle = async (req, res, next) => {
     const articleSchema = Joi.object({
         title: Joi.string().min(5).optional(),
         content: Joi.string().min(20).optional(),
-        author: Joi.string().optional(),
+        author: Joi.string().optional()
     }); 
     const { error, value } = articleSchema.validate(req.body);
     if(error){
@@ -75,7 +75,7 @@ const searchArticles = async (req, res , next) => {
 
         return res.status(200).json({
             message: 'Article retrieved successfully',
-            data: articles
+            data: article
         });
 
     } catch (error) {
@@ -109,7 +109,7 @@ const searchArticles = async (req, res , next) => {
          const articleSchema = Joi.object({
         title: Joi.string().min(5).optional(),
         content: Joi.string().min(20).optional(),
-        author: Joi.string().optional().optional('Guest'),
+        author: Joi.string().optional().optional('Guest')
     });
      const { error, value } = articleSchema.validate(req.body);
 
