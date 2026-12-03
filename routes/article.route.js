@@ -1,7 +1,4 @@
-
-
 const express = require("express");
-
 const { 
     postArticle,
     getAllArticle,
@@ -10,20 +7,24 @@ const {
     deleteArticleById,
     searchArticles
 } = require('../controllers/article.controller.js');
-
+const {
+    validateArticle,
+    validateUpdateArticle, 
+} = require('../validations/post.validation.js');
+const requireAuth = require('../middlewares/requireAuth.js');
 // create article
-const router = express.Router()
+const router = express.Router();
 
 router.get('/search', searchArticles);
 
-router.post('/', postArticle);
+router.post('/articles', requireAuth, validateArticle, postArticle);
 
-router.get('/', getAllArticle);
+router.get('/articles', requireAuth, getAllArticle);
 
-router.get('/:id', getArticleById);
+router.get('/articles/:id', requireAuth,  getArticleById);
 
-router.put('/:id', updateArticleById);
+router.put('/articles/:id', validateUpdateArticle, requireAuth, updateArticleById);
 
-router.delete('/:id', deleteArticleById);
+router.delete('/articles/:id',  requireAuth, deleteArticleById);
 
 module.exports = router;

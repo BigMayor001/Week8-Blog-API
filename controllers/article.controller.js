@@ -4,31 +4,22 @@ const Joi = require("joi");
 const ArticleModel = require("../models/article.model.js");
 
 const postArticle = async (req, res, next) => {
-    const articleSchema = Joi.object({
-        title: Joi.string().min(5).optional(),
-        content: Joi.string().min(20).optional(),
-        author: Joi.string().optional()
-    }); 
-    const { error, value } = articleSchema.validate(req.body);
-    if(error){
-        return res.status(400).json({
-        message : 'Please provide article title and content',
-        error: error.message  
-    });
-}
+
    try {
     const { title, content, author} = value;
     const newArticle = new ArticleModel({
-        title,
-        content,
-        author: author || "Guest"
+        title: req.body.title,
+        content: req.body.content,
+        author: req.user._id
     });
         await newArticle.save();
+
         return res.status(201).json({
             message: 'Article created successfully',
             data: newArticle,
         });
     } catch (error) {
+        console.error(error);
         next(error);
     }
 
@@ -64,22 +55,18 @@ const searchArticles = async (req, res , next) => {
 };
 
    const getAllArticle = async (req, res, next) => {
-    try {
-        const { limit = 10, page = 1 } = req.query;
-        const skip = (page - 1) * limit;
+      const {search} = req.query;
 
-        const article = await ArticleModel.find()
-            .sort({ createdAt: -1 })
-            .skip(skip)
-            .limit(Number(limit));
+    try {
+        const articles = await ArticleModel.find({$text: { search: search} });
 
         return res.status(200).json({
             message: 'Article retrieved successfully',
-            data: article
+            data: articles
         });
 
     } catch (error) {
-        console.error('Error retrieving articles:', error);
+        console.error(error);
         next(error);
     }
 };
