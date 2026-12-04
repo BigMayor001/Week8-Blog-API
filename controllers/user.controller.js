@@ -19,7 +19,7 @@ try {
 const salt = await bcrypt.genSalt(12);
 const hashed = await bcrypt.hash(password, salt);
 
-const user = new UserModel({
+const user = new User({
     name: name,
     email: email,
     password: hashed
