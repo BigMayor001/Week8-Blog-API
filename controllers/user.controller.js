@@ -52,11 +52,12 @@ if(!user) return res.status(400).json({message: "User not found"})
   if (!isMatch) return res.status(400).json('Invalid Credentials');
 
   const token = generateToken(user._id)  
-  return res.status(201).json({ message:"Login success", token, user:{id:user._id, name:user.name, email:user.email} })  // payload
-  process.env.JWT_SECRET, // secret
-  {expiresIn: '7d'}  // options
+  return res.status(201).json({ message:"Login success", 
+    token, 
+    user:{id:user._id, name:user.name, email:user.email} 
+}); // payload
 
-} catch (error) { res.status(500).json({message: "User login failed"});};
+} catch (error) {}
 };
 
 module.exports = {loginUser, registerUser};
