@@ -21,7 +21,7 @@ A secure Blog API built with Node.js, Express, and MongoDB. Users can sign up, l
 
 ## Project Structure
 
-Week8-Blog-API/
+Week9-Blog-API/
 ├── controllers/
 │   ├── auth.controller.js
 │   └── article.controller.js
