@@ -58,7 +58,9 @@ if(!user) return res.status(400).json({message: "User not found"})
 }); // payload
 
 } catch (error) {
-};
+  console.log("LOGIN ERROR:", error);
+  return res.status(500).json({ message: "User login failed, please try again later" });
+}
 
 module.exports = {loginUser, registerUser};
 };
