@@ -45,5 +45,5 @@ Week8-Blog-API/
 
 1. Clone the repo:
 ```bash
-git clone https://github.com/BigMayor001/Week8-Blog-API.git
-cd Week8-Blog-API
+git clone https://github.com/BigMayor001/Week9-Blog-API.git
+cd Week9-Blog-API
