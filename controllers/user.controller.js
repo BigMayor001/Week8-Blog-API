@@ -20,7 +20,6 @@ const salt = await bcrypt.genSalt(12);
 const hashed = await bcrypt.hash(password, salt);
 
 const user = new User({
-const user = new User({
     name: name,
     email: email,
     password: hashed
@@ -41,21 +40,23 @@ return res.status(201).json({
 };
 
 const loginUser = async (req, res, next) => {
+
   try {
-    const { email, password } = req.body;
+    const {email, password} = req.body
 
-    const user = await User.findOne({ email });
-    if (!user) return res.status(400).json({ message: "User not found" });
+const user = await User.findOne({email})
 
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ message: "Invalid Credentials" });
+if(!user) return res.status(400).json({message: "User not found"})
+  
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) return res.status(400).json('Invalid Credentials');
 
   const token = generateToken(user._id)  
   return res.status(201).json({ message:"Login success", token, user:{id:user._id, name:user.name, email:user.email} })  // payload
   process.env.JWT_SECRET, // secret
   {expiresIn: '7d'}  // options
 
-} catch (error) { res.status(500).json({message:err.message})};
+} catch (error) { res.status(500).json({message: "User login failed"});};
 next(error);
 };
 

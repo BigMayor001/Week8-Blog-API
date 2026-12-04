@@ -18,6 +18,7 @@ const requireAuth = async (req, res, next) => {
         const user = await User.findById(decoded.userId).select("-password")
 
         if(!user) return res.status(401).json({message: 'User not found'})
+        user = user;
         next()
     } catch (err) { return res.status(401).json ({error: 'Invalid or Expired Token'});
     }
