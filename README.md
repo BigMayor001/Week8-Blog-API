@@ -1,4 +1,4 @@
-# Week8-Blog-API
+# Week9-Blog-API
 
 A secure Blog API built with Node.js, Express, and MongoDB. Users can sign up, log in with JWT authentication, and manage their own articles with validation and ownership protection.
 
