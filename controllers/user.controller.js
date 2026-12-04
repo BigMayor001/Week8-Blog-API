@@ -57,9 +57,10 @@ if(!user) return res.status(400).json({message: "User not found"})
     user:{id:user._id, name:user.name, email:user.email} 
 }); // payload
 
-} catch (error) {}
+} catch (error) {
 };
 
 module.exports = {loginUser, registerUser};
+};
 
 
