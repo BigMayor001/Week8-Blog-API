@@ -1,11 +1,9 @@
-const errorhandler = (err, req, res, next) => {
-    console.log("REAL ERROR:", err.message);
-    console.log(err.stack);
-    return res.status(500).json({
-        message: err.mesage,
-    stack: err.stack
-});
-
+const errorHandler = (err, req, res, next) => {
+  const statusCode = err.statusCode || 500;
+  res.status(statusCode).json({
+    message: err.message || "Server Error",
+    stack: process.env.NODE_ENV === "production" ? null : err.stack,
+  });
 };
 
-module.exports = errorhandler;
+module.exports = errorHandler;
