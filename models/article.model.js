@@ -21,7 +21,4 @@ const articleSchema = new mongoose.Schema({
   { timestamps: true }
 );
 
-articleSchema.index({ title: 'text', content: 'text'});
-
-const articleModel = mongoose.model('Article', articleSchema);
-module.exports = articleModel;
+module.exports = mongoose.model('Article', articleSchema);

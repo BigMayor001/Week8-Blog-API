@@ -4,7 +4,7 @@ const {registerUser, loginUser} = require('../controllers/user.controller');
 const router = express.Router();
 
 
-router.post('/sign-up', registerUser);
+router.post('/signup', registerUser);
 router.post('/login', loginUser);
 
 

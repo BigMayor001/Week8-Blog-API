@@ -1,7 +1,8 @@
 const jwt = require('jsonwebtoken');
-const UserModel = require('../models/user.model');
+const User = require('../models/user.model');
 
 const requireAuth = async (req, res, next) => {
+
     const authHeader = req.header('Authorization');
 
     if (!authHeader || !authHeader.startsWith('Bearer')) {
@@ -12,26 +13,14 @@ const requireAuth = async (req, res, next) => {
 
     try {
 
-        const payload = jwt.verify(token, process.env.JWT_SECRET);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        const user = await UserModel.findById(payload.userId);
+        const user = await User.findById(decoded.userId).select("-password")
 
-        if(!user) {
-            return res.status(404).json({
-                message: 'User nnot found'
-            });
-        }
-
-        req.user = user; // now every route knows who is logged in
-
-        next();
-        
-    } catch (err) {
-       return res.status(401).json ({
-            error: 'Invalid or Expired Token'
-        });
+        if(!req.user) return res.status(401).json({message: 'User not found'})
+        next()
+    } catch (err) { return res.status(401).json ({error: 'Invalid or Expired Token'});
     }
-
 };
 
 module.exports = requireAuth;

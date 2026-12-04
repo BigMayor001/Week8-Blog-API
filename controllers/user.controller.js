@@ -1,29 +1,20 @@
-const UserModel = require('../models/user.model.js');
+const User = require('../models/user.model.js');
 const Joi = require("joi");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 
+const generateToken = (id) => jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" })
+
 const registerUser = async (req, res,next) => {
 
-    const registerSchema = Joi.object({
-      name: Joi.string().min(2).required(),
-      email: Joi.string().email().required(), 
-      password: Joi.string().required()
-    });
-
-    const {error} = registerSchema.validate(req.body)
-    if(error) {
-        return res.status(400).json({message:error.details[0].message})
-}
 try {
 
     const {email, password, name} = req.body
 
-    const existingUser = await UserModel. findOne({email: email})
-
-    if(existingUser) {
-        return res.status(400).json({message: "User Already Exist"})
-        }
+        if(!name || !email || !password) return res.status(400).json({message:"All fields required"})
+    
+         const exists = await User.findOne({email})
+    if(exists) return res.status(400).json({message:"User already exists"});
 
 const salt = await bcrypt.genSalt(12);
 const hashed = await bcrypt.hash(password, salt);
@@ -39,53 +30,34 @@ await user.save();
 return res.status(200).json({
     message: "User Registered Successfully"
   });
+
+  const token = generateToken(user._id)
+    res.status(201).json({ message:"User created", token, user:{id:user._id, name:user.name, email:user.email} });
+
 } catch (error) {
     next(error);
-
 }
-
 };
 
 const loginUser = async (req, res, next) => {
 
-    const loginSchema = Joi.object({
-        email: Joi.string().email().required(),
-        password: Joi.string().required(),
-});
-
-const {error} = loginSchema.validate(req.body);
-if(error) {
-    return res.status(400).json({message: error.details[0].message});
-}
   try {
     const {email, password} = req.body
 
-const user = await UserModel.findOne({email: email})
+const user = await User.findOne({email})
 
-if(!user) {
-    return res.status(404).json({message: "User does not Exist"})
-  }
+if(!user) return res.status(400).json({message: "User not found"})
+  
+  const Match = await bcrypt.compare(password, user.password);
+  if (!isMatch) return res.status(400).json('Invalid Credentials');
 
-  const isMatch = await bcrypt.compare(password, user.password);
-  if (!isMatch) throw new Error('Invalid Credentials');
-
-  const token = jwt.sign(
-  { userId: user._id, name: user.name}, // payload
+  const token = generateToken(user._id)  
+  return res.status(201).json({ message:"Login success", token, user:{id:user._id, name:user.name, email:user.email} })  // payload
   process.env.JWT_SECRET, // secret
   {expiresIn: '7d'}  // options
-  );
 
-  const resUser = {
-    _id: user._id,
-    email: user,email,
-    name: user.name
-  }
-
-return res.status(201).json({message: "Login Successful", user: resUser, token});
-} catch (error) {
+} catch (error) { res.status(500).json({message:err.message})};
 next(error);
-}
-
 };
 
 module.exports = {loginUser, registerUser};

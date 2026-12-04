@@ -12,7 +12,7 @@ const validateArticle = (req, res, next) => {
 
     if (error) {
         return res.status(404).json({
-            error: error.detailed[0].message,
+            error: error.detail[0].message,
         });
     }
 
@@ -36,7 +36,4 @@ const validateUpdateArticle = (req, res, next) => {
     }
 };
 
-module.exports = {
-    validateArticle,
-    validateUpdateArticle
-};
+module.exports = { validateArticle, validateUpdateArticle };

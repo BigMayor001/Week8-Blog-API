@@ -1,19 +1,18 @@
-const express = require("express");
+const express = require('express');
+const router = express.Router();
+const requireAuth = require('../middlewares/requireAuth.js');
+const articleController = require('../controllers/article.controller.js');
 const { 
     postArticle,
     getAllArticle,
     getArticleById,
     updateArticleById,
     deleteArticleById,
-    searchArticles
-} = require('../controllers/article.controller.js');
-const {
-    validateArticle,
-    validateUpdateArticle, 
-} = require('../validations/post.validation.js');
-const requireAuth = require('../middlewares/requireAuth.js');
+    searchArticles } = require('../controllers/article.controller.js');
+
+const { validateArticle, validateUpdateArticle} = require('../validations/post.validation.js');
+
 // create article
-const router = express.Router();
 
 router.get('/search', searchArticles);
 
