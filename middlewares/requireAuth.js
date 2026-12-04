@@ -9,13 +9,13 @@ const requireAuth = async (req, res, next) => {
     return res.status(401).json({error: 'Access Denied - no token'});
     }
 
-    const token = authHeader.replace('Bearer', '');
+    const token = authHeader.replace('Bearer', '').trim();
 
     try {
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        const user = await User.findById(decoded.userId).select("-password")
+        const user = await User.findById(decoded.Id).select("-password")
 
         if(!user) return res.status(401).json({message: 'User not found'})
         user = user;
