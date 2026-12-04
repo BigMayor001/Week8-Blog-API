@@ -56,7 +56,7 @@ if(!user) return res.status(400).json({message: "User not found"})
   process.env.JWT_SECRET, // secret
   {expiresIn: '7d'}  // options
 
-} catch (error) { res.status(500).json({message:err.message})};
+} catch (error) { res.status(500).json({message: 'User login failed'})};
 next(error);
 };
 
