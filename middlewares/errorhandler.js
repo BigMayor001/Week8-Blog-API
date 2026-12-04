@@ -1,4 +1,4 @@
-const errorHandler = (err, req, res, next) => {
+const errorhandler = (err, req, res, next) => {
   const statusCode = err.statusCode || 500;
   res.status(statusCode).json({
     message: err.message || "Server Error",
@@ -6,4 +6,4 @@ const errorHandler = (err, req, res, next) => {
   });
 };
 
-module.exports = errorHandler;
+module.exports = errorhandler;

@@ -5,7 +5,7 @@ const connectDB =  require('./database/connectDB.js');
 const cors = require('cors');
 const app = express();
 const RequestLogger = require('./middlewares/logger.js');
-const errorHandler = require('./middlewares/errorHandler.js');
+const errorHandler = require('./middlewares/errorhandler.js');
 
 connectDB();
 
