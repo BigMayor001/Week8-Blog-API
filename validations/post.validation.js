@@ -11,8 +11,8 @@ const validateArticle = (req, res, next) => {
     const {error} = CreateArticleSchema.validate(req.body);
 
     if (error) {
-        return res.status(404).json({
-            error: error.detail[0].message,
+        return res.status(400).json({
+            error: error.details[0].message,
         });
     }
 
@@ -34,6 +34,7 @@ const validateUpdateArticle = (req, res, next) => {
             error: error.details[0].message,
         });
     }
+    next();
 };
 
 module.exports = { validateArticle, validateUpdateArticle };
