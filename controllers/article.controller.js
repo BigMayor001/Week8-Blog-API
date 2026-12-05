@@ -6,7 +6,13 @@ const ArticleModel = require("../models/article.model.js");
 const postArticle = async (req, res, next) => {
 
    try {
-    const { title, content, author} = value;
+    const { title, content, author} = req.body;
+      if (!title || !content) {
+        return res.status(400).json({
+            message: 'Please provide article title and content',
+        });
+    }
+
     const newArticle = new ArticleModel({
         title: req.body.title,
         content: req.body.content,
