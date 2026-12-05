@@ -14,7 +14,7 @@ const { validateArticle, validateUpdateArticle} = require('../validations/post.v
 
 // create article
 
-router.get('/search', searchArticles);
+router.get('/articles/search', searchArticles);
 
 router.post('/articles', requireAuth, validateArticle, postArticle);
 

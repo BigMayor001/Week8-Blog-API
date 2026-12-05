@@ -45,7 +45,7 @@ const searchArticles = async (req, res , next) => {
          $or: [
               { title: { $regex: q, $options: 'i' } },
         { content: { $regex: q, $options: 'i' } },
-        { author: { $regex: q, $options: 'i' } }
+        
 
          ]
         });  
