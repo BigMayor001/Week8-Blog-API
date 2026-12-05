@@ -61,10 +61,9 @@ const searchArticles = async (req, res , next) => {
 };
 
    const getAllArticle = async (req, res, next) => {
-      const {search} = req.query;
 
     try {
-        const articles = await ArticleModel.find({$text: { search: search} });
+        const articles = await ArticleModel.find().populate('author', 'name email');
 
         return res.status(200).json({
             message: 'Article retrieved successfully',
