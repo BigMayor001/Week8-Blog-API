@@ -1,6 +1,9 @@
 # Week9-Blog-API
 
-A secure Blog API built with Node.js, Express, and MongoDB. Users can sign up, log in with JWT authentication, and manage their own articles with validation and ownership protection.
+A secure Blog API built with Node.js, Express, and MongoDB. Users can signup, login, and perform full CRUD operations on articles.
+
+**Live Base URL:** `https://week8-blog-api-ap96.onrender.com`
+**Repo:** https://github.com/BigMayor001/Week9-Blog-API.git
 
 ## Features
 
@@ -15,7 +18,7 @@ A secure Blog API built with Node.js, Express, and MongoDB. Users can sign up, l
 
 - Node.js + Express.js
 - MongoDB + Mongoose
-- JWT (jsonwebtoken) + bcryptjs
+- JWT (jsonwebtoken) + bcrypt
 - Joi for validation
 - dotenv, nodemon
 
@@ -35,15 +38,20 @@ Week9-Blog-API/
 │   └── requireAuth.js
 ├── validations/
 │   └── post.validation.js
-├── config/
-│   └── db.js
+├── database/
+│   └── connectDB.js
 ├── .env
-├── app.js / server.js
+├── app.js
 └── package.json
 
-## Installation
+## Installation/Getting Started
 
-1. Clone the repo:
+1. Clone the repo & Install
 ```bash
 git clone https://github.com/BigMayor001/Week9-Blog-API.git
 cd Week9-Blog-API
+npm install
+
+
+
+
